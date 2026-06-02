@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scan Barcode</title>
+
+<style>
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background: white;
+    width: 300px;
+    margin: 100px auto;
+    padding: 20px;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- input scanner -->
+<input type="text" id="barcodeInput" autofocus
+style="position:absolute; left:-9999px;">
+
+<!-- modal -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2>Data Barcode</h2>
+        <p id="hasilBarcode"></p>
+
+        <button onclick="tutupModal()">Tutup</button>
+    </div>
+</div>
+
+<script>
+const input = document.getElementById("barcodeInput");
+const modal = document.getElementById("modal");
+const hasil = document.getElementById("hasilBarcode");
+
+// fokus terus ke input
+function fokus() {
+    input.focus();
+}
+
+window.onload = fokus;
+
+input.addEventListener("blur", () => {
+    setTimeout(fokus, 100);
+});
+
+// detect enter dari scanner
+input.addEventListener("keypress", function(e) {
+
+    if (e.key === "Enter") {
+        e.preventDefault();
+
+        let barcode = input.value;
+
+        // tampilkan data
+        hasil.innerText = barcode;
+
+        // buka modal
+        modal.style.display = "block";
+
+        // kosongkan input
+        input.value = "";
+    }
+
+});
+
+function tutupModal() {
+    modal.style.display = "none";
+    fokus();
+}
+</script>
+
+</body>
+</html>
